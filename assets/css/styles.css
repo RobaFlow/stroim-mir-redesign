@@ -209,3 +209,27 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.12; col
   .pillar, .news-card { flex: 0 0 84%; scroll-snap-align: start; }
   .footer__top { grid-template-columns: 1fr; }
 }
+
+/* ===== Правки: hero с книгой, жёлтый смысловой блок, кнопки ===== */
+.hero__inner { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; max-width: none; padding: 88px 0 92px; }
+.hero__text { max-width: 600px; }
+.hero__media { display: flex; justify-content: center; }
+.book { position: relative; transform: rotate(-3deg); transition: transform .4s, box-shadow .4s; border-radius: 6px 10px 10px 6px; box-shadow: 0 40px 72px -24px rgba(0,0,0,.7); }
+.book img { width: 330px; max-width: 72vw; display: block; border-radius: 6px 10px 10px 6px; }
+.book::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 14px; background: linear-gradient(90deg, rgba(0,0,0,.4), rgba(255,255,255,.14) 55%, rgba(0,0,0,.06)); border-radius: 6px 0 0 6px; }
+.book:hover { transform: rotate(-1deg) translateY(-5px); box-shadow: 0 48px 80px -22px rgba(0,0,0,.75); }
+
+.intro-card { background: linear-gradient(135deg, var(--gold-2), var(--gold)); border-radius: 28px; padding: 64px 48px 54px; text-align: center; box-shadow: var(--shadow); }
+.intro-frame { max-width: 860px; margin: 0 auto; border: 2px solid rgba(42,32,8,.5); border-radius: 50% / 40%; padding: 70px 92px; }
+.intro-frame p { max-width: 630px; margin: 0 auto; font-family: var(--serif); font-size: clamp(18px, 2.1vw, 23px); line-height: 1.5; color: #2a2008; }
+.intro-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+.intro-cta .btn--ghost-dark { border-color: rgba(42,32,8,.55); color: #2a2008; }
+
+@media (max-width: 900px) {
+  .hero__inner { grid-template-columns: 1fr; gap: 30px; padding: 64px 0 70px; }
+  .hero__media { order: 2; justify-content: flex-start; }
+  .book img { width: 260px; }
+  .intro-frame { border-radius: 28px; padding: 36px 28px; }
+  .intro-frame p { max-width: none; }
+  .intro-card { padding: 34px 20px 40px; }
+}
